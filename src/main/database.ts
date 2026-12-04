@@ -8,9 +8,9 @@ import path from 'node:path';
 
 import type { HelloMessage } from '../api';
 
-let database: Database | null = null;
+let database: InstanceType<typeof Database> | null = null;
 
-const getDatabase = (): Database => {
+const getDatabase = (): InstanceType<typeof Database> => {
   if (database) {
     return database;
   }

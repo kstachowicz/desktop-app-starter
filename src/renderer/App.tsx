@@ -1,7 +1,7 @@
 // This file is the first visible screen of the template.
 // Add new pages or layout shells here as the app grows.
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type JSX } from 'react';
 
 import type { HelloMessage } from '../api';
 
