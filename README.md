@@ -11,7 +11,7 @@ Before you can build or run the app you need two things on your computer: **Node
 Node.js gives you the `npm` command used in every step below.
 
 1. Go to <https://nodejs.org>
-2. Download the **LTS** version (the big green button)
+2. Download the **LTS** version (Node.js 24 or newer)
 3. Run the installer — accept all defaults
 4. Verify it worked by opening a terminal and running:
    ```
@@ -30,13 +30,7 @@ The app uses a native SQLite library that must be compiled on your machine.
 
 #### Windows
 
-The easiest way is to run this single command **in an Administrator PowerShell** (right-click PowerShell → "Run as administrator"):
-
-```powershell
-npm install -g windows-build-tools
-```
-
-Alternatively, install **Visual Studio Build Tools** from <https://visualstudio.microsoft.com/visual-cpp-build-tools/> and select the "Desktop development with C++" workload.
+Install **Visual Studio Build Tools** from <https://visualstudio.microsoft.com/visual-cpp-build-tools/> and select the **Desktop development with C++** workload. The old `windows-build-tools` npm package is no longer maintained.
 
 #### macOS
 
@@ -87,11 +81,14 @@ Package the app for the current platform:
 npm run make
 ```
 
-Run the smoke test:
+Run the smoke test (builds and launches the packaged executable, with production fuses enabled,
+from an isolated directory and verifies the SQLite message):
 
 ```bash
 npm test
 ```
+
+On headless Linux, use `xvfb-run -a npm test` to provide a virtual display.
 
 Build and deploy a local production install:
 
@@ -116,6 +113,11 @@ Flow:
 `renderer -> preload -> ipcMain -> database`
 
 The renderer never imports Node.js modules or talks to SQLite directly.
+
+The main-process bundle leaves `better-sqlite3` external. The Forge copy filter
+therefore includes `node_modules` alongside `.vite`; Packager prunes development
+dependencies, rebuilds native modules for Electron, and the auto-unpack plugin
+keeps native binaries outside ASAR.
 
 ## How to add a new feature
 
@@ -172,7 +174,7 @@ Platform behavior:
 - Flat folder structure for easier Copilot-assisted changes
 - Typed preload API
 - Local SQLite bootstrap with a visible hello message
-- Windows packaging now, macOS-ready maker config for later
+- Windows Squirrel installer and macOS ZIP packaging
 - Smoke test command that launches the app and verifies the SQLite message renders
 
 ## Deliberately excluded from the first cut

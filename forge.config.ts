@@ -1,6 +1,5 @@
 import type { ForgeConfig } from '@electron-forge/shared-types';
 import { MakerSquirrel } from '@electron-forge/maker-squirrel';
-import { MakerDMG } from '@electron-forge/maker-dmg';
 import { MakerZIP } from '@electron-forge/maker-zip';
 import { VitePlugin } from '@electron-forge/plugin-vite';
 import { AutoUnpackNativesPlugin } from '@electron-forge/plugin-auto-unpack-natives';
@@ -10,6 +9,8 @@ import { FuseV1Options, FuseVersion } from '@electron/fuses';
 const config: ForgeConfig = {
   packagerConfig: {
     asar: true,
+    // Vite's default filter excludes node_modules, including native runtime dependencies.
+    ignore: (file) => Boolean(file) && !/^\/(?:\.vite|node_modules)(?:\/|$)/.test(file),
   },
   rebuildConfig: {},
   makers: [
@@ -17,7 +18,6 @@ const config: ForgeConfig = {
       authors: 'DesktopAppStarter',
       description: 'Desktop App Starter',
     }),
-    new MakerDMG({}, ['darwin']),
     new MakerZIP({}, ['darwin']),
   ],
   plugins: [

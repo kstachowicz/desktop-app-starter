@@ -63,7 +63,7 @@ const createWindow = (): BrowserWindow => {
     backgroundColor: '#f4efe6',
     autoHideMenuBar: true, // Hides the default Electron menu bar
     webPreferences: {
-      preload: path.join(__dirname, 'preload.js'),
+      preload: path.join(__dirname, 'preload.cjs'),
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
